@@ -1,0 +1,675 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #e5e5e3;
+  --color-ink: #141414;
+  --color-accent: #ec4e39;
+  --color-obsidian: #0b0b0e;
+  --color-coal: #111115;
+
+  --font-display: "Space Grotesk", "Outfit", ui-sans-serif, sans-serif;
+  --font-sans: "Outfit", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: #e5e5e3;
+    color: #141414;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: #ec4e39;
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid #ec4e39;
+    outline-offset: 2px;
+  }
+
+  [id] {
+    scroll-margin-top: 84px;
+  }
+
+  img {
+    -webkit-user-drag: none;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #d8d8d5;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #141414;
+    border-radius: 999px;
+    border: 2px solid #d8d8d5;
+  }
+}
+
+@layer utilities {
+  .font-portfolio-hero {
+    font-family: "Montserrat", "Space Grotesk", ui-sans-serif, sans-serif;
+    font-weight: 900;
+    font-style: normal;
+  }
+
+  .font-mono-tech {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .font-serif-it {
+    font-family: "Fraunces", Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .studio-canvas-bg {
+    background:
+      radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.55) 0%, rgba(229, 229, 227, 0.2) 48%, rgba(208, 208, 205, 0.65) 100%),
+      linear-gradient(#eaeae8 0%, #dfdfdc 55%, #d6d6d3 100%);
+  }
+
+  .studio-grid-bg {
+    background-image:
+      linear-gradient(to right, rgba(20, 20, 20, 0.055) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(20, 20, 20, 0.055) 1px, transparent 1px);
+    background-size: 38px 38px;
+  }
+
+  .text-stroke-dark {
+    color: transparent;
+    -webkit-text-stroke: 1.6px #181818;
+  }
+
+  .text-stroke-thin {
+    color: transparent;
+    -webkit-text-stroke: 1.35px #181818;
+  }
+
+  .text-gradient-warm {
+    background: linear-gradient(92deg, #ec4e39 0%, #f59e0b 30%, #14b8a6 62%, #2563eb 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .text-gradient-cool {
+    background: linear-gradient(92deg, #ec4e39 0%, #f59e0b 46%, #0ea5e9 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .animate-service-word {
+    display: inline-block;
+    color: transparent;
+    background: linear-gradient(90deg, #ec4e39, #7c3aed, #0891b2, #d97706, #ec4e39) 0 0 / 200%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation:
+      gradient-pan 6s infinite,
+      service-word-in 0.3s both;
+  }
+
+  .fan-card-shadow {
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+    box-shadow:
+      0 28px 50px -12px rgba(15, 15, 15, 0.42),
+      0 12px 24px -8px rgba(15, 15, 15, 0.25);
+  }
+
+  .dial-neumorphic {
+    background: radial-gradient(circle at 50% 35%, #f2f2f0 0%, #e2e2df 65%, #d5d5d2 100%);
+    box-shadow:
+      -12px -12px 32px rgba(255, 255, 255, 0.85),
+      14px 14px 36px rgba(0, 0, 0, 0.14),
+      inset 0 1px 2px rgba(255, 255, 255, 0.9);
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mask-fade-x {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+  }
+
+  .brand-shine:hover {
+    filter: drop-shadow(0 0 6px rgba(236, 78, 57, 0.45));
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Keyframes — mirrored from the reference motion language             */
+/* ------------------------------------------------------------------ */
+
+@keyframes title-sway-upper {
+  0% {
+    transform: translate(-32px);
+  }
+  to {
+    transform: translate(32px);
+  }
+}
+
+@keyframes title-sway-lower {
+  0% {
+    transform: translate(32px);
+  }
+  to {
+    transform: translate(-32px);
+  }
+}
+
+@keyframes gradient-pan {
+  0% {
+    background-position: 0%;
+  }
+  50% {
+    background-position: 100%;
+  }
+  to {
+    background-position: 0%;
+  }
+}
+
+@keyframes service-word-in {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes star-sway {
+  0% {
+    transform: rotate(-2.4deg);
+  }
+  to {
+    transform: rotate(2.4deg);
+  }
+}
+
+@keyframes star-drop-in {
+  0% {
+    opacity: 0;
+    transform: translateY(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes marquee-left {
+  0% {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes dial-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.title-sway-upper {
+  animation: title-sway-upper 7s ease-in-out infinite alternate;
+}
+
+.title-sway-lower {
+  animation: title-sway-lower 7s ease-in-out infinite alternate;
+}
+
+.star-sway {
+  transform-origin: top center;
+  animation: star-sway 3.6s ease-in-out infinite alternate;
+}
+
+.star-drop-in {
+  animation: star-drop-in 0.7s ease-out both;
+}
+
+.animate-marquee {
+  animation: marquee-left 32s linear infinite;
+}
+
+.animate-reviews-left {
+  animation: marquee-left 48s linear infinite;
+}
+
+.animate-reviews-right {
+  animation: marquee-right 56s linear infinite;
+}
+
+.reviews-marquee:hover .reviews-track,
+.reviews-marquee:focus-within .reviews-track {
+  animation-play-state: paused;
+}
+
+.brand-shine-mark {
+  animation: dial-spin 5s linear infinite;
+}
+
+.dial-ring-spin {
+  animation: dial-spin 70s linear infinite;
+}
+
+/* The dial lettering breathes instead of fully rotating, so the gap between
+   repeats always stays at the top of the dial, clear of the ME marker. */
+@keyframes dial-rock {
+  0%,
+  100% {
+    transform: rotate(-5deg);
+  }
+  50% {
+    transform: rotate(5deg);
+  }
+}
+
+.dial-ring-rock {
+  transform-origin: 50% 50%;
+  animation: dial-rock 9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .animate-marquee,
+  .animate-reviews-left,
+  .animate-reviews-right,
+  .stage-reveal {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+/* ================================================================== */
+/*  v2 — extended motion layer (scroll reveals, counters, 3D tilt)     */
+/* ================================================================== */
+
+@keyframes mask-up {
+  from {
+    transform: translate3d(0, 115%, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes zoom-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes pop-in {
+  0% {
+    transform: scale(0.88) translateY(12px);
+  }
+  62% {
+    transform: scale(1.035) translateY(-3px);
+  }
+  100% {
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes tile-pop {
+  0% {
+    transform: translateY(18px) scale(0.96);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes code-line-in {
+  from {
+    transform: translateY(8px);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes caret-blink {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes aurora-a {
+  0% {
+    transform: translate3d(-6%, -4%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(8%, 6%, 0) scale(1.12);
+  }
+  100% {
+    transform: translate3d(-4%, 8%, 0) scale(0.96);
+  }
+}
+
+@keyframes aurora-b {
+  0% {
+    transform: translate3d(6%, 4%, 0) scale(1.05);
+  }
+  50% {
+    transform: translate3d(-8%, -6%, 0) scale(0.95);
+  }
+  100% {
+    transform: translate3d(4%, -8%, 0) scale(1.1);
+  }
+}
+
+@keyframes cover-breathe {
+  0%,
+  100% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+    filter: saturate(1);
+  }
+  50% {
+    transform: scale(1.075) translate3d(0, -1.5%, 0);
+    filter: saturate(1.12);
+  }
+}
+
+@keyframes pulse-line {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(420%);
+  }
+}
+
+@keyframes star-twinkle {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes palette-cycle {
+  0% {
+    color: #ec4e39;
+  }
+  25% {
+    color: #8b5cf6;
+  }
+  50% {
+    color: #0891b2;
+  }
+  75% {
+    color: #d97706;
+  }
+  100% {
+    color: #ec4e39;
+  }
+}
+
+@keyframes review-in {
+  0% {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.96);
+    box-shadow: 0 0 0 3px rgba(236, 78, 57, 0.55);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+    box-shadow: 0 0 0 0 rgba(236, 78, 57, 0);
+  }
+}
+
+.anim-fade-up {
+  animation: fade-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.anim-zoom-in {
+  animation: zoom-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.anim-pop {
+  animation: pop-in 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.anim-tile {
+  animation: tile-pop 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Animations inside delayed Reveal wrappers: `backwards` keeps them invisible
+   during their stagger delay, which can be several seconds — so no element can
+   ever be stuck at opacity 0 by a race between two observers. */
+.code-line {
+  animation: code-line-in 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lightbox-backdrop {
+  animation: backdrop-in 0.28s ease-out both;
+}
+
+.code-line {
+  animation: code-line-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.code-caret {
+  animation: caret-blink 1.05s steps(1, end) infinite;
+}
+
+.star-twinkle {
+  animation: star-twinkle 2.8s ease-in-out infinite;
+}
+
+.animate-marquee-dot {
+  animation: palette-cycle 4s linear infinite;
+}
+
+.review-new {
+  animation: review-in 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-cover {
+  animation: cover-breathe 16s ease-in-out infinite;
+  transform-origin: 50% 60%;
+}
+
+.animate-float {
+  animation: float-soft 6s ease-in-out infinite;
+}
+
+.animate-aurora-a {
+  animation: aurora-a 24s ease-in-out infinite alternate;
+}
+
+.animate-aurora-b {
+  animation: aurora-b 28s ease-in-out infinite alternate;
+}
+
+.animate-pulse-line {
+  animation: pulse-line 2.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Pointer-driven 3D tilt — variables are written by useTilt(). */
+.tilt-card {
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease,
+    background-color 0.3s ease,
+    box-shadow 0.4s ease;
+  will-change: transform;
+}
+
+/* Magnetic hover — transform is written by useMagnetic(). */
+.magnetic {
+  display: inline-flex;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+/* Soft lift used on cards in light sections. */
+.hover-lift {
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s ease,
+    border-color 0.35s ease,
+    background-color 0.35s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px);
+}
+
+/* Studio spotlight that follows the pointer over the hero. */
+.hero-spotlight {
+  background:
+    radial-gradient(
+      520px circle at var(--mx, 50%) var(--my, 42%),
+      rgba(255, 255, 255, 0.72),
+      rgba(255, 255, 255, 0) 62%
+    ),
+    radial-gradient(
+      900px circle at var(--mx, 50%) var(--my, 42%),
+      rgba(236, 78, 57, 0.09),
+      rgba(236, 78, 57, 0) 70%
+    );
+  transition: opacity 0.6s ease;
+}
+
+/* Sweep of light across buttons and tiles on hover. */
+.shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.shine::after {
+  content: "";
+  position: absolute;
+  top: -30%;
+  bottom: -30%;
+  left: 0;
+  width: 36%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+  transform: translateX(-160%) skewX(-14deg);
+  pointer-events: none;
+}
+
+.shine:hover::after {
+  transform: translateX(520%) skewX(-14deg);
+  transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Reveal helper used by the SplitText heading primitive. */
+.split-word {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+  padding-right: 0.04em;
+  margin-right: -0.04em;
+  vertical-align: bottom;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tilt-card,
+  .magnetic,
+  .hover-lift {
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .hero-spotlight {
+    opacity: 0.5;
+  }
+}
